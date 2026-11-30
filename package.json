@@ -1,6 +1,6 @@
 {
   "name": "lucaangioloni.github.io",
-  "version": "3.1.2",
+  "version": "3.1.3",
   "description": "My personal website",
   "scripts": {
     "dev": "astro dev",
