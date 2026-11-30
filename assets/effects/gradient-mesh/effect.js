@@ -14,6 +14,7 @@ const params = {
   joins:    { default: 1,    min: 0,   max: 1,   step: 1 },    // small points where the grid lines meet
   angle:    { default: -12,  min: -90, max: 90,  step: 1 },    // turns the mesh, degrees
   tint:     { default: 0.6,  min: 0,   max: 1,   step: 0.01 }, // how strong the accent islands are
+  sheen:    { default: 0.5,  min: 0,   max: 1,   step: 0.01 }, // a second light slowly turning across the folds
   calm:     { default: 0.4,  min: 0,   max: 1,   step: 0.01 }, // quieter area of the ground where text sits
   calmX:    { default: 0.25, min: 0,   max: 1,   step: 0.01 },
   calmY:    { default: 0.7,  min: 0,   max: 1,   step: 0.01 },
@@ -61,6 +62,15 @@ ${ADD}
   float rl = clamp(slope * u_relief * 1.4, -1.0, 1.0);
   col = mix(col, u_hi, max(rl, 0.0) * 0.4);
   col = mix(col, u_lo, max(-rl, 0.0) * 0.3);
+
+  // a second light that slowly turns across the folds: the surface catches and loses the light as it
+  // drifts, so the mesh reads as a moving, folded material rather than a flat blur. It reuses the
+  // slopes above, so the extra cost is two trig calls per pixel.
+  float sa = u_time * 0.11 + u_seed * 0.73;
+  vec2 sl = vec2(cos(sa), sin(sa));
+  float rs = clamp(dot(wx * 0.6 + wy * 0.8, sl) * u_relief * 1.1, -1.0, 1.0);
+  col = mix(col, u_hi, max(rs, 0.0) * 0.2 * u_sheen);
+  col = mix(col, u_lo, max(-rs, 0.0) * 0.14 * u_sheen);
 
   // the calm area for text: toward the ground colour, keeping a trace of the mesh
   // (wide, since text runs sideways)
