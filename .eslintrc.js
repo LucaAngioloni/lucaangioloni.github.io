@@ -5,10 +5,10 @@ module.exports = {
     node: true,
   },
   parserOptions: {
-    parser: "@babel/eslint-parser",
-    requireConfigFile: false,
     ecmaVersion: "latest",
+    sourceType: "module",
   },
+  ignorePatterns: ["dist/", "_site/", ".astro/", "public/assets/"],
   extends: ["prettier"],
   plugins: [],
   // add your custom rules here

@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  meta: string;
+  year: string;
+}
+
+const { href, title, meta, year } = Astro.props;
+---
+
+<li>
+  <a class="pub" href={href} target="_blank" rel="noopener">
+    <div class="pub__main">
+      <h3 class="pub__title">{title}</h3>
+      <span class="pub__meta">{meta}</span>
+    </div>
+    <span class="pub__year mono-label">{year}</span>
+    <span class="pub__arrow" aria-hidden="true">↗</span>
+    <span class="sr-only">Opens in a new tab</span>
+  </a>
+</li>

@@ -1,0 +1,16 @@
+---
+import { navLinks, socials, site } from "../data/site";
+---
+
+<div class="sheet" id="menu-sheet" inert>
+  <nav class="sheet__nav" aria-label="Mobile">
+    {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+  <div class="sheet__foot">
+    <p class="mono-label">{site.location}</p>
+    <div class="sheet__social">
+      <a href={socials.github} target="_blank" rel="noopener">GitHub ↗</a>
+      <a href={socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>

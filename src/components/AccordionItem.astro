@@ -1,0 +1,45 @@
+---
+interface Props {
+  index: number;
+  org: string;
+  role: string;
+  date: string;
+  body: string;
+  open?: boolean;
+}
+
+const { index, org, role, date, body, open = false } = Astro.props;
+const triggerId = `research-trigger-${index}`;
+const panelId = `research-panel-${index}`;
+---
+
+<article class:list={["acc", { "is-open": open }]}>
+  <h3 class="acc__heading">
+    <button
+      class="acc__trigger"
+      type="button"
+      aria-expanded={String(open)}
+      aria-controls={panelId}
+      id={triggerId}
+    >
+      <span class="acc__titles">
+        <span class="acc__org">{org}</span>
+        <span class="acc__role">{role}</span>
+      </span>
+      <span class="acc__date mono-label">{date}</span>
+      <span class="acc__icon" aria-hidden="true"></span>
+    </button>
+  </h3>
+  <div
+    class="acc__panel"
+    id={panelId}
+    role="region"
+    aria-labelledby={triggerId}
+    inert={!open}
+    aria-hidden={String(!open)}
+  >
+    <div class="acc__inner">
+      <p>{body}</p>
+    </div>
+  </div>
+</article>

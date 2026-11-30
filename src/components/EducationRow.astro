@@ -1,0 +1,19 @@
+---
+interface Props {
+  year: string;
+  degree: string;
+  school: string;
+  note: string;
+}
+
+const { year, degree, school, note } = Astro.props;
+---
+
+<li class="edu__row">
+  <span class="edu__year mono-label">{year}</span>
+  <div class="edu__main">
+    <h3>{degree}</h3>
+    <p>{school}</p>
+  </div>
+  <p class="edu__note">{note}</p>
+</li>

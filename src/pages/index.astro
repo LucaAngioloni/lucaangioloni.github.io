@@ -1,0 +1,128 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import MenuSheet from "../components/MenuSheet.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import WorkCard from "../components/WorkCard.astro";
+import AccordionItem from "../components/AccordionItem.astro";
+import EducationRow from "../components/EducationRow.astro";
+import PublicationItem from "../components/PublicationItem.astro";
+import Footer from "../components/Footer.astro";
+import { socials, work, research, education, publications } from "../data/site";
+
+const contactFx = {
+  levels: 18,
+  scale: 1.4,
+  lineWidth: 0.8,
+  indexEvery: 5,
+  opacity: 0.16,
+  speed: 0.02,
+  tint: 0.5,
+  shade: 0.2,
+  edge: 0.8,
+  calm: 0.7,
+  calmX: 0.2,
+  calmY: 0.6,
+};
+---
+
+<Base>
+  <Header />
+  <MenuSheet />
+
+  <main id="main">
+    <Hero />
+
+    <Section id="about" title="About">
+      <div class="about__grid">
+        <figure class="portrait">
+          <div class="portrait__frame">
+            <img
+              src="/imgs/profile.jpg"
+              width="2048"
+              height="2048"
+              alt="Luca Angioloni standing at night in front of Florence, outlined by a long-exposure light trail."
+              loading="lazy"
+            />
+          </div>
+        </figure>
+
+        <div class="about__body">
+          <p class="statement" data-words>
+            I am a Computer Engineer, Founder and Researcher. I love to work with
+            challenging problems, especially in the field of Machine Learning or
+            Signal Processing. I also love Music, Photography and travelling.
+          </p>
+        </div>
+      </div>
+    </Section>
+
+    <Section id="work" title="Work">
+      <ol class="work">
+        {
+          work.map((item) => (
+            <li>
+              <WorkCard {...item} />
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <Section id="research" title="Research">
+      <div class="accordion">
+        {
+          research.map((item, index) => (
+            <AccordionItem index={index + 1} open={index === 0} {...item} />
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section id="education" title="Education">
+      <ol class="edu">
+        {education.map((item) => <EducationRow {...item} />)}
+      </ol>
+    </Section>
+
+    <Section id="publications" title="Publications">
+      <ol class="pubs">
+        {publications.map((item) => <PublicationItem {...item} />)}
+      </ol>
+    </Section>
+
+    <section
+      class="section section--contact"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
+      <div
+        class="contact__fx"
+        data-fx="contour-lines"
+        data-fx-seed="11"
+        data-fx-params={JSON.stringify(contactFx)}
+        aria-hidden="true"
+      />
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <h2 class="contact__title" id="contact-title">Contact</h2>
+          <p class="contact__place">Florence, Italy</p>
+        </div>
+
+        <div class="contact__links">
+          <a href={socials.github} target="_blank" rel="noopener">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={socials.linkedin} target="_blank" rel="noopener">
+            LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

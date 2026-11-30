@@ -1,0 +1,21 @@
+---
+interface Props {
+  period: string;
+  name: string;
+  role: string;
+  description: string;
+}
+
+const { period, name, role, description } = Astro.props;
+---
+
+<article class="work-card">
+  <div class="work-card__top">
+    <span class="mono-label">{period}</span>
+  </div>
+  <div class="work-card__main">
+    <h3 class="work-card__name">{name}</h3>
+    <p class="work-card__role">{role}</p>
+  </div>
+  <p class="work-card__desc">{description}</p>
+</article>

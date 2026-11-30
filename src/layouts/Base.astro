@@ -1,0 +1,124 @@
+---
+import "../styles/main.css";
+import { site, structuredData } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  image = `${site.url}/imgs/share.jpg`,
+  imageAlt = "Luca Angioloni — computer engineer, founder and researcher.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <meta name="theme-color" content="#F2F5FA" id="theme-color" />
+    <link rel="icon" href="/imgs/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/imgs/favicon/apple-icon-180x180.png" />
+    <link rel="manifest" href="/imgs/favicon/manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      // Theme before first paint: no flash of the wrong palette.
+      (function () {
+        var dark = false;
+        try {
+          var saved = localStorage.getItem("color-theme");
+          dark = saved
+            ? saved === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {
+          dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.remove("no-js");
+        document.documentElement.classList.add("js");
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute("content", dark ? "#060A14" : "#F2F5FA");
+        }
+        // If the main script never arrives, the hero still shows.
+        window.setTimeout(function () {
+          document.documentElement.classList.add("is-loaded");
+        }, 1400);
+      })();
+    </script>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <slot />
+
+    <noscript>
+      <style>
+        .js .hero__title .hero__line > span,
+        .js [data-enter] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .theme-toggle,
+        .menu-btn {
+          display: none !important;
+        }
+        .statement [data-word] {
+          opacity: 1 !important;
+        }
+        .acc__panel {
+          grid-template-rows: 1fr !important;
+        }
+        .acc__inner {
+          padding-bottom: 24px;
+        }
+      </style>
+    </noscript>
+
+    <script is:inline type="module" src="/js/app.js"></script>
+    <script is:inline type="module" src="/js/effects.js"></script>
+  </body>
+</html>

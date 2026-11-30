@@ -1,12 +1,13 @@
 {
   "name": "lucaangioloni.github.io",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "My personal website",
   "scripts": {
-    "build": "npm run build:css && node scripts/build.mjs",
-    "build:css": "postcss css/main.css -o dist/main.css",
-    "dev:css": "postcss css/main.css -o dist/main.css --watch",
-    "serve": "python3 -m http.server 4173"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve": "astro preview",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -19,12 +20,12 @@
   },
   "homepage": "https://github.com/LucaAngioloni/lucaangioloni.github.io#readme",
   "devDependencies": {
+    "astro": "^7.4.13",
     "autoprefixer": "^10.4.13",
     "cssnano": "^5.1.14",
     "eslint": "^8.28.0",
     "eslint-config-prettier": "^8.5.0",
     "postcss": "^8.4.19",
-    "postcss-cli": "^10.0.0",
     "prettier": "^2.7.1",
     "tailwindcss": "^3.2.4"
   }
