@@ -1,11 +1,12 @@
 {
   "name": "lucaangioloni.github.io",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "My personal website",
   "scripts": {
-    "build": "postcss css/main.css -o dist/main.css",
-    "allow-dist": "sed '/dist/d' .gitignore > tmpfile && mv tmpfile .gitignore",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build:css && node scripts/build.mjs",
+    "build:css": "postcss css/main.css -o dist/main.css",
+    "dev:css": "postcss css/main.css -o dist/main.css --watch",
+    "serve": "python3 -m http.server 4173"
   },
   "repository": {
     "type": "git",
