@@ -1,4 +1,6 @@
 ---
+import { companies } from "../data/site";
+
 const heroFx = {
   speed: 0.08,
   lines: 6,
@@ -29,7 +31,12 @@ const heroFx = {
     <div class="hero__copy">
       <p class="eyebrow" data-enter style="--d: 0.05s">
         <span class="status-dot" aria-hidden="true"></span>
-        CTO at Aidia <span aria-hidden="true">·</span> CEO at Sphera
+        CTO at <a href={companies.aidia} target="_blank" rel="noopener">Aidia</a>
+        <span aria-hidden="true">·</span> CEO at <a
+          href={companies.sphera}
+          target="_blank"
+          rel="noopener">Sphera</a
+        >
       </p>
 
       <h1 class="hero__title" id="hero-title">

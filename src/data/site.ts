@@ -13,6 +13,12 @@ export const site = {
 export const socials = {
   github: "https://github.com/LucaAngioloni",
   linkedin: "https://www.linkedin.com/in/luca-angioloni-634a48b8/",
+  scholar: "https://scholar.google.it/citations?hl=it&user=QyFPe8EAAAAJ",
+};
+
+export const companies = {
+  aidia: "https://aidia.it",
+  sphera: "https://sphera.ai",
 };
 
 export const navLinks = [
@@ -28,6 +34,7 @@ export const work = [
   {
     period: "Jun 2020 — Now · Florence",
     name: "Aidia",
+    url: companies.aidia,
     role: "CTO & Founder",
     description:
       "I design and supervise the development of the technological solutions the company offers, selecting the right tools, frameworks and methods and managing the development engineering team. The fields of application include AI and ML, microservices architecture and platforms, and big data. My responsibilities include company management, project management, technological and strategic decision making, and team building.",
@@ -35,6 +42,7 @@ export const work = [
   {
     period: "Apr 2022 — Now · Florence",
     name: "Sphera",
+    url: companies.sphera,
     role: "CEO & Founder",
     description:
       "Sphera is a company that offers high-tech, disruptive software products, integrated with AI and BI. The main product is a modular software suite to manage businesses, workflows and Industry 4.0. I manage the company and supervise the development of the products, making strategic decisions and tracing the growing direction of the company.",
@@ -113,7 +121,7 @@ export const publications = [
     year: "2019",
   },
   {
-    href: "https://ece.northeastern.edu/wineslab/papers/SankheIEEETCCN2019.pdf",
+    href: "https://doi.org/10.1109/TCCN.2019.2949308",
     title:
       "No Radio Left Behind: Radio Fingerprinting Through Deep Learning of Physical-Layer Hardware Impairments",
     meta: "Sankhe, Belgiovine, Zhou, Angioloni, Restuccia, D'Oro, Melodia, Ioannidis, Chowdhury · IEEE TCCN 2019",
@@ -127,15 +135,15 @@ export const structuredData = {
   name: site.name,
   url: `${site.url}/`,
   jobTitle: "CTO",
-  worksFor: { "@type": "Organization", name: "Aidia" },
+  worksFor: { "@type": "Organization", name: "Aidia", url: companies.aidia },
   founder: [
-    { "@type": "Organization", name: "Aidia" },
-    { "@type": "Organization", name: "Sphera" },
+    { "@type": "Organization", name: "Aidia", url: companies.aidia },
+    { "@type": "Organization", name: "Sphera", url: companies.sphera },
   ],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "University of Florence",
   },
   knowsAbout: ["Machine Learning", "Signal Processing", "Big Data", "Software Architecture"],
-  sameAs: [socials.github, socials.linkedin],
+  sameAs: [socials.github, socials.linkedin, socials.scholar],
 };

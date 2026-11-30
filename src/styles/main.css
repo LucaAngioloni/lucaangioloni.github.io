@@ -679,6 +679,19 @@ body.menu-open .sheet__nav a:nth-child(6) {
   color: var(--ink-soft);
 }
 
+.eyebrow a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+.eyebrow a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .status-dot {
   width: 6px;
   height: 6px;
@@ -985,6 +998,33 @@ html.is-loaded [data-enter] {
   letter-spacing: -0.035em;
 }
 
+.work-card__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.14em;
+  color: inherit;
+  transition: color 0.25s;
+}
+
+.work-card__link:hover {
+  color: var(--accent);
+}
+
+.work-card__link-icon {
+  font-family: var(--font-mono);
+  font-size: 0.2em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--muted);
+  transform: translateY(0.55em);
+  transition: color 0.25s, transform 0.3s var(--ease);
+}
+
+.work-card__link:hover .work-card__link-icon {
+  color: var(--accent);
+  transform: translate(2px, calc(0.55em - 2px));
+}
+
 .work-card__role {
   margin-top: 8px;
   font-family: var(--font-mono);
@@ -1252,6 +1292,19 @@ html.is-loaded [data-enter] {
 .pub:hover .pub__arrow {
   opacity: 1;
   transform: translate(3px, -3px);
+}
+
+.pubs__more {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.pubs__more a {
+  transition: color 0.25s;
+}
+
+.pubs__more a:hover {
+  color: var(--accent);
 }
 
 /* ==========================================================================

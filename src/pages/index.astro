@@ -90,6 +90,16 @@ const contactFx = {
       <ol class="pubs">
         {publications.map((item) => <PublicationItem {...item} />)}
       </ol>
+      <p class="pubs__more">
+        <a
+          class="mono-label"
+          href={socials.scholar}
+          target="_blank"
+          rel="noopener"
+        >
+          All publications on Google Scholar ↗
+        </a>
+      </p>
     </Section>
 
     <section
@@ -117,6 +127,10 @@ const contactFx = {
           </a>
           <a href={socials.linkedin} target="_blank" rel="noopener">
             LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={socials.scholar} target="_blank" rel="noopener">
+            Google Scholar
             <span aria-hidden="true">↗</span>
           </a>
         </div>
